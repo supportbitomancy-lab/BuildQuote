@@ -42,12 +42,41 @@ html{-webkit-text-size-adjust:100%}nav{scrollbar-width:none;-webkit-overflow-scr
 [hidden]{display:none!important}.br{cursor:pointer}.hc{display:block;text-align:left;width:100%;padding:14px}.hc b{display:block;font-size:15px;margin-bottom:2px}.hc span{color:var(--mu);font-size:12px}.hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .mc{display:flex;flex-direction:column;gap:5px;margin:0}.mp{font-size:20px;font-weight:800;color:var(--ac)}.tg{font-size:11px;border:1px solid var(--ln);border-radius:99px;padding:1px 8px;color:var(--mu);display:inline-block;margin-right:4px}.mb{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.mb a{text-decoration:none}.mb a,.mb button{padding:6px 10px;font-size:12px;min-height:0}
 .qrb{background:#fff;padding:8px;border-radius:10px;width:200px;flex:none}.qrb svg{display:block;width:100%;height:auto}.pln{display:flex;flex-direction:column;gap:6px;margin:0}.pln ul{margin:0;padding-left:18px;font-size:13px}.pln.sel{outline:2px solid var(--ac)}.pr{font-size:26px;font-weight:800;color:var(--ac)}.pr small{font-size:12px;font-weight:600;color:var(--mu)}.pro-b{background:var(--ac);color:var(--ot);border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700}body.pro #adb,body.pro .aff,body.pro #pff{display:none!important}.stp{font-size:13px;margin:6px 0 0;padding-left:18px}
+/* v4: two-level navigation (no sideways overflow), polish, GPS tab */
+#navw{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--ln);box-shadow:0 8px 14px -14px rgba(0,0,0,.45)}
+#navw .ng{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:1100px;margin:0 auto;padding:8px 16px 0}
+#navw .ng button{display:flex;gap:6px;align-items:center;justify-content:center;border:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;background:none;padding:8px 4px;font-weight:600;color:var(--mu);min-width:0}
+#navw .ng button.on{color:var(--ac);border-bottom-color:var(--ac);background:var(--cd)}
+#navw .nt{position:static;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;padding:8px 16px;border:0;overflow:visible;background:none}
+#navw .ntgs{flex:1 1 auto;min-width:0}.ntg{display:flex;flex-wrap:wrap;gap:6px}
+.ntg button{border-radius:99px;padding:5px 12px;font-size:13px}.ntg button.on{color:var(--ot)}
+#navw .nt select{width:auto;max-width:100%}
+header{max-width:1100px;margin:0 auto}
+.lg{background:linear-gradient(135deg,var(--ac),#7c2d12);box-shadow:0 4px 10px -4px rgba(124,45,18,.6)}
+.card{box-shadow:0 1px 2px rgba(20,23,26,.05),0 10px 24px -18px rgba(20,23,26,.35)}
+button{transition:background .15s,border-color .15s}button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.br:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.muted{color:var(--mu)}section>.card>h2:first-child{margin:0 0 6px;font-size:18px}
+.gpst{display:flex;gap:8px;align-items:center;padding:8px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--sf);margin:10px 0;font-weight:600}
+.gpst i{width:10px;height:10px;border-radius:50%;background:var(--mu);flex:none}.gpst.g1 i{background:#16a34a}.gpst.g2 i{background:#ca8a04}.gpst.g3 i{background:#dc2626}
+.gpk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}.gpk div{border:1px solid var(--ln);border-radius:10px;padding:8px 10px;background:var(--sf)}.gpk small{display:block;color:var(--mu);font-size:11px}.gpk b{font-size:16px}
+.gpw{background:#fef3c7;color:#78350f;border-radius:8px;padding:8px 10px;font-size:12.5px;margin:8px 0}
+@media(max-width:640px){
+#navw{position:static;border:0;box-shadow:none}
+#navw .ng{position:fixed;left:0;right:0;bottom:0;z-index:12;max-width:none;margin:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--cd);border-top:1px solid var(--ln);box-shadow:0 -8px 16px -12px rgba(0,0,0,.5);gap:2px}
+#navw .ng button{flex-direction:column;gap:1px;font-size:10.5px;padding:4px 0;border:0;border-radius:8px;min-height:50px}
+#navw .ng button .gi{font-size:18px;line-height:1}#navw .ng button.on{background:var(--ac);color:var(--ot)}
+#navw .nt{padding:8px 10px}.ntg button{min-height:38px}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+#toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}}
+@media print{#navw{display:none!important}body{padding-bottom:0}}
 </style></head><body>
 <header class="np"><div class="br" id="home" role="button" tabindex="0" title="Go to Home"><div class="lg">▦</div><div><b>BuildQuote India</b><small>A BITOMANCY product · Free estimator &amp; drawing takeoff</small></div></div><span class="pill">Core tools free · no login · your quotes stay on your device</span></header>
-<nav><button data-t="hm" class="on">🏠 Home</button><button data-t="mk">🏪 Marketplace</button><button data-t="tk">1 Drawing takeoff</button><button data-t="cd">📐 CAD / DXF</button><button data-t="ap">🏠 Auto plan &amp; Vastu</button><button data-t="pj">🏢 Project (Architect)</button><button data-t="ln">🏦 Loan &amp; EMI</button><button data-t="lw">⚖ Laws &amp; codes</button><button data-t="ad">🤝 Partners &amp; ads</button><button data-t="pz">💎 Pricing</button><button data-t="ca">2 Material calculators</button><button data-t="rt">₹ Material rates</button><button data-t="qe">Quick estimate</button><button data-t="bq">3 BOQ &amp; quote<i id="nb">0</i></button><button data-t="sv">Saved</button><select id="city" title="Regional rate level"><option value="1.2">Rates: Metro city</option><option value="1.05">Tier‑1 city</option><option value="0.92" selected>Tier‑2 city</option><option value="0.85">Tier‑3 town</option><option value="0.75">Village / rural</option></select></nav>
+<div id="navw" class="np"><div class="ng" aria-label="Sections"><button data-g="hm" data-f="hm" class="on"><span class="gi">🏠</span><span>Home</span></button><button data-g="pl" data-f="ap"><span class="gi">📐</span><span>Plan</span></button><button data-g="ld" data-f="gp"><span class="gi">📍</span><span>Land</span></button><button data-g="es" data-f="tk"><span class="gi">🧮</span><span>Estimate</span></button><button data-g="qt" data-f="bq"><span class="gi">🧾</span><span>Quote</span></button><button data-g="fi" data-f="ln"><span class="gi">🏦</span><span>Finance</span></button><button data-g="bz" data-f="ad"><span class="gi">🤝</span><span>Business</span></button></div><nav class="nt" aria-label="Pages"><div class="ntgs"><div class="ntg" data-g="hm"><button data-t="hm" class="on">Home</button><button data-t="mk">Marketplace</button></div><div class="ntg" data-g="pl" hidden><button data-t="ap">Auto plan &amp; Vastu</button><button data-t="cd">CAD / DXF</button><button data-t="pj">Architect project</button><button data-t="ae">Drafting</button><button data-t="fe">Floor editor</button></div><div class="ntg" data-g="ld" hidden><button data-t="gp">GPS land survey</button><button data-t="plt">Plot feasibility</button></div><div class="ntg" data-g="es" hidden><button data-t="tk">1 · Drawing takeoff</button><button data-t="ca">2 · Calculators</button><button data-t="rt">₹ Material rates</button><button data-t="qe">Quick estimate</button></div><div class="ntg" data-g="qt" hidden><button data-t="bq">3 · BOQ &amp; quote<i id="nb">0</i></button><button data-t="sv">Saved</button></div><div class="ntg" data-g="fi" hidden><button data-t="ln">Loan &amp; EMI</button><button data-t="lw">Laws &amp; codes</button></div><div class="ntg" data-g="bz" hidden><button data-t="ad">Partners &amp; ads</button><button data-t="pz">Pricing</button></div></div><select id="city" title="Regional rate level"><option value="1.2">Rates: Metro city</option><option value="1.05">Tier‑1 city</option><option value="0.92" selected>Tier‑2 city</option><option value="0.85">Tier‑3 town</option><option value="0.75">Village / rural</option></select></nav></div>
 <main><div id="adb" style="margin-bottom:12px"></div>
 <section id="hm"><div class="card"><h2 style="margin:0 0 4px;font-size:22px">Plan, estimate, buy and sell. One free toolkit.</h2><p class="mu" style="margin:0 0 12px">Generate a Vastu floor plan, price the build, find materials and properties near you.</p>
-<div class="hg"><button class="hc" data-go="ap"><b>🏠 Auto plan &amp; Vastu</b><span>Enter plot size, get a floor plan</span></button><button class="hc" data-go="tk"><b>📐 Drawing takeoff</b><span>Measure a drawing into a BOQ</span></button><button class="hc" data-go="mk"><b>🏪 Material marketplace</b><span>Cement, steel, bricks, tiles and more</span></button><button class="hc" data-go="mk" data-mode="r"><b>🏡 Real estate</b><span>Plots, flats, houses, shops for sale or rent</span></button><button class="hc" data-go="pj"><b>🏢 Project planner</b><span>FAR, coverage, parking, Vastu</span></button><button class="hc" data-go="ca"><b>🧮 Material calculators</b><span>Quantities and cost</span></button><button class="hc" data-go="ln"><b>🏦 Loan &amp; EMI</b><span>Check what you can afford</span></button><button class="hc" data-go="pz"><b>💎 Pricing &amp; Pro</b><span>Go ad-free, list your firm, advertise</span></button><button class="hc" data-go="bq"><b>📋 BOQ &amp; quote</b><span>Print a branded quotation</span></button></div></div>
+<div class="hg"><button class="hc" data-go="gp"><b>📍 GPS land survey</b><span>Walk the plot, get area in sq ft, decimal, katha, bigha</span></button><button class="hc" data-go="ap"><b>🏠 Auto plan &amp; Vastu</b><span>Enter plot size, get a floor plan</span></button><button class="hc" data-go="tk"><b>📐 Drawing takeoff</b><span>Measure a drawing into a BOQ</span></button><button class="hc" data-go="mk"><b>🏪 Material marketplace</b><span>Cement, steel, bricks, tiles and more</span></button><button class="hc" data-go="mk" data-mode="r"><b>🏡 Real estate</b><span>Plots, flats, houses, shops for sale or rent</span></button><button class="hc" data-go="pj"><b>🏢 Project planner</b><span>FAR, coverage, parking, Vastu</span></button><button class="hc" data-go="ca"><b>🧮 Material calculators</b><span>Quantities and cost</span></button><button class="hc" data-go="ln"><b>🏦 Loan &amp; EMI</b><span>Check what you can afford</span></button><button class="hc" data-go="pz"><b>💎 Pricing &amp; Pro</b><span>Go ad-free, list your firm, advertise</span></button><button class="hc" data-go="bq"><b>📋 BOQ &amp; quote</b><span>Print a branded quotation</span></button></div></div>
 <div class="card"><h3>Your workspace</h3><p class="mu" id="hst" style="margin:0"></p></div></section>
 <section id="mk" hidden><div class="card"><div class="bar"><button id="mtm" class="on">🧱 Building materials</button><button id="mtr">🏡 Real estate</button><span class="mu" id="mcnt" style="margin-left:auto"></span></div>
 <div class="grid"><label>Search<input id="mq" placeholder="e.g. TMT, 2 BHK"></label><label><span id="mcl">Category</span><select id="mc"></select></label><label>City<input id="mct" placeholder="e.g. Patna"></label><label>Max price (₹)<input id="mmx" type="number" min="0"></label><label id="mdw" hidden>Deal<select id="mdl"><option value="">Sale &amp; rent</option><option>Sale</option><option>Rent</option></select></label><label>Sort<select id="mso"><option value="new">Newest</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></label></div>
@@ -153,7 +182,76 @@ html{-webkit-text-size-adjust:100%}nav{scrollbar-width:none;-webkit-overflow-scr
 
 <section id="qe" hidden><div class="card"><h3>Quick house estimate (₹ per sq ft)</h3><div class="grid"><label>Built-up area per floor (sq ft)<input id="qa" type="number" value="1200"></label><label>Floors<input id="qf" type="number" value="1"></label><label>Grade<select id="qg"><option value="1450">Economy</option><option value="1800" selected>Standard</option><option value="2400">Premium</option></select></label><label>Rate ₹/sq ft (editable)<input id="qr" type="number" value="1800"></label></div><div id="qo" style="margin:14px 0"></div><button class="pri" id="qadd">Add this split to BOQ</button><p class="mu" style="font-size:12px">Typical turnkey construction rates, scaled by your regional level. Use for a first ballpark before the detailed takeoff.</p></div></section>
 <section id="sv2" hidden><div class="card"><h3>Saved quotes (this device)</h3><div id="sl"></div><div style="margin-top:14px"><button id="bk">Copy backup of all quotes</button></div><textarea id="rs" rows="2" placeholder="Paste a backup here to restore on this or another device" style="margin:8px 0"></textarea><button id="rsb">Restore</button></div></section>
-</main>
+<section id="gp" hidden>
+<div class="card"><h3>📍 GPS land survey</h3>
+<p class="mu" style="margin:0">Stand at each corner of the plot and tap <b>Mark corner</b>, or switch on <b>Auto-trace</b> and walk the boundary. Everything is calculated on your phone and works without internet once the page is open. Use as a first measurement: confirm legal boundaries with a licensed surveyor and your land records.</p>
+<div id="gpw" class="gpw" hidden></div>
+<div id="gpst" class="gpst"><i></i><span>GPS is off. Tap Start GPS.</span></div>
+<div class="bar"><button class="pri" id="gp1">▶ Start GPS</button><button id="gpm" disabled>📍 Mark corner</button><button id="gpa" disabled>〰 Auto-trace: off</button><button id="gpu">↶ Undo</button><button id="gpc">✕ Clear</button></div>
+<div class="grid"><label>Ignore fixes worse than (m)<input id="gpl" type="number" value="15" min="3"></label><label>Fixes averaged per corner<select id="gpn"><option>1</option><option>5</option><option selected>10</option><option>20</option></select></label><label>Auto-trace spacing (m)<input id="gps" type="number" value="3" min="1"></label><label>1 katha = (sq ft)<input id="gpk" type="number" value="720" min="1"></label></div>
+<p class="mu" style="font-size:12px;margin:6px 0 10px">Katha and bigha sizes differ by district. Set yours from your land records. Decimal = 435.6 sq ft, gaj = 9 sq ft, 1 bigha = 20 katha, 1 katha = 20 dhur.</p>
+<div class="cvw" style="max-height:none"><canvas id="gpv" style="width:100%;height:340px;cursor:default;touch-action:pan-y"></canvas></div>
+</div>
+<div class="card" id="gpr"></div>
+<div class="card"><h3>Land value</h3><div class="grid"><label>Rate (₹)<input id="gprt" type="number" min="0" placeholder="e.g. 450000"></label><label>per<select id="gpru"><option value="decimal">decimal</option><option value="katha">katha</option><option value="sqft">sq ft</option><option value="gaj">gaj (sq yd)</option><option value="acre">acre</option></select></label></div><p id="gpvl" class="big" style="margin:10px 0 0">–</p></div>
+<div class="card"><h3>Use this survey</h3><div class="bar"><button class="pri" id="gx1">→ Plot feasibility</button><button id="gx2">→ Auto plan &amp; Vastu</button><button id="gx3">+ Boundary wall to BOQ</button></div>
+<div class="bar"><button id="ge1">⬇ GeoJSON</button><button id="ge2">⬇ KML (Google Earth)</button><button id="ge3">⬇ CSV</button><button id="ge4">⬇ Sketch PNG</button><button id="ge5">Copy summary</button><a class="btn" id="ge6" target="_blank" rel="noopener" style="text-decoration:none">Open in Google Maps</a></div>
+<label>Enter or paste corners manually (one per line: latitude, longitude). GeoJSON and KML text also work.<textarea id="gpt" rows="4" placeholder="25.6093, 85.1376&#10;25.6094, 85.1380&#10;25.6090, 85.1381"></textarea></label><div class="bar" style="margin-top:8px"><button id="gpd">Load points (replaces current)</button></div></div>
+</section>
+<section id="plt" hidden><div id="bq-advanced-studio" class="card" style="margin:0 0 14px">
+  <h2>🏗️ Advanced Construction Studio — Plot Geometry & Feasibility</h2>
+  <p class="muted">Draw an irregular plot by entering coordinate points (in feet). The tool calculates area, perimeter and preliminary buildable-area estimates.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+    <label>Plot boundary coordinates (X,Y), one point per line
+      <textarea id="bq-coords" rows="6" style="width:100%;margin-top:6px" placeholder="0,0&#10;40,0&#10;40,30&#10;0,30">0,0
+40,0
+40,30
+0,30</textarea>
+    </label>
+    <div>
+      <label>Setback allowance / unusable area (%) <input id="bq-setback" type="number" min="0" max="90" value="20" style="width:100%"></label>
+      <label style="margin-top:10px;display:block">Floors <input id="bq-floors" type="number" min="1" max="50" value="1" style="width:100%"></label>
+      <label style="margin-top:10px;display:block">Indicative cost per sq ft (₹) <input id="bq-rate" type="number" min="0" value="1800" style="width:100%"></label>
+      <button id="bq-calc" class="pri" style="margin-top:12px">Calculate plot & feasibility</button>
+    </div>
+  </div>
+  <div id="bq-result" style="margin-top:14px"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+    <button id="bq-export">Export results as CSV</button>
+    <button id="bq-save">Download project JSON</button>
+  </div>
+  <small class="muted">Preliminary estimates only. Setbacks, FAR/FSI, structural feasibility and local approvals must be verified against the applicable authority and by qualified professionals.</small>
+</div></section><section id="fe" hidden><div id="bq-floor-editor" class="card" style="margin:0 0 14px">
+<h2>🧱 BuildQuote Editable Floor Plan Studio</h2>
+<p class="mu">Create a room layout, edit room dimensions and drag room blocks in the canvas. This is a schematic layout editor, not a CAD/sanctioned drawing.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+<label>Floor name<input id="bq-fpe-floor" value="Ground Floor"></label>
+<label>Plan width (ft)<input id="bq-fpe-w" type="number" min="10" value="40"></label>
+<label>Plan depth (ft)<input id="bq-fpe-d" type="number" min="10" value="30"></label>
+<label>Room name<input id="bq-fpe-name" value="Bedroom"></label>
+<label>Room width (ft)<input id="bq-fpe-rw" type="number" min="2" value="12"></label>
+<label>Room depth (ft)<input id="bq-fpe-rd" type="number" min="2" value="10"></label>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+<button id="bq-fpe-add" class="pri">Add room</button><button id="bq-fpe-layout">Auto arrange</button><button id="bq-fpe-reset">Reset layout</button><button id="bq-fpe-export">Export SVG</button><button id="bq-fpe-json">Save JSON</button>
+</div>
+<div style="overflow:auto;border:1px solid var(--ln);border-radius:12px;background:var(--sf)">
+<svg id="bq-fpe-svg" viewBox="0 0 1000 700" style="min-width:720px;width:100%;height:auto;touch-action:none"></svg>
+</div>
+<div id="bq-fpe-list" style="margin-top:12px"></div>
+<div id="bq-fpe-summary" style="margin-top:10px"></div>
+<p class="mu" style="font-size:12px;margin:8px 0 0">Room blocks are editable and movable. Overlap, circulation, walls, structural grid, ventilation, code compliance and precise scale must be checked separately. Use qualified professionals for final drawings.</p>
+</div></section><section id="ae" hidden><div id="bq-arch-engine" class="card" style="margin:0 0 14px">
+<h2>🏛️ BuildQuote Architectural Drafting Engine</h2>
+<p class="mu">Draft wall segments, place door/window openings along walls, add a staircase footprint, and view indicative dimensions and quantities.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px">
+<label>Canvas width (ft)<input id="bqae-width" type="number" value="40" min="10"></label><label>Canvas depth (ft)<input id="bqae-depth" type="number" value="30" min="10"></label><label>Wall height (ft)<input id="bqae-height" type="number" value="10" min="6"></label>
+<label>Wall start X<input id="bqae-x1" type="number" value="0"></label><label>Wall start Y<input id="bqae-y1" type="number" value="0"></label><label>Wall end X<input id="bqae-x2" type="number" value="20"></label><label>Wall end Y<input id="bqae-y2" type="number" value="0"></label><label>Wall thickness (in)<input id="bqae-thick" type="number" value="6" min="1"></label>
+</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button id="bqae-walladd" class="pri">Add wall</button><button id="bqae-wallclear">Clear walls</button></div>
+<div style="border-top:1px solid var(--ln);padding-top:10px"><h3>Opening / Door / Window</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px"><label>Wall<select id="bqae-wallselect"></select></label><label>Type<select id="bqae-type"><option value="Door">Door</option><option value="Window">Window</option><option value="Opening">Opening</option></select></label><label>Offset from wall start (ft)<input id="bqae-offset" type="number" value="2" min="0"></label><label>Width (ft)<input id="bqae-ow" type="number" value="3" min="0.5"></label></div><button id="bqae-openadd" style="margin-top:8px">Add opening</button></div>
+<div style="border-top:1px solid var(--ln);padding-top:10px"><h3>Staircase footprint</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px"><label>X (ft)<input id="bqae-sx" type="number" value="2"></label><label>Y (ft)<input id="bqae-sy" type="number" value="2"></label><label>Width (ft)<input id="bqae-sw" type="number" value="3.5"></label><label>Depth (ft)<input id="bqae-sd" type="number" value="10"></label><label>Type<select id="bqae-stype"><option>Straight</option><option>L-shaped</option><option>U-shaped</option><option>Spiral</option></select></label></div><button id="bqae-stairadd" style="margin-top:8px">Add staircase</button><button id="bqae-stairclear" style="margin-top:8px">Clear staircase</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button id="bqae-export">Export drawing SVG</button><button id="bqae-json">Save drafting JSON</button><button id="bqae-csv">Export preliminary quantities CSV</button></div><div style="overflow:auto;border:1px solid var(--ln);border-radius:12px"><svg id="bqae-svg" viewBox="0 0 1000 700" style="width:100%;min-width:650px;height:auto"></svg></div><div id="bqae-summary" style="margin-top:12px"></div><div id="bqae-items" style="margin-top:10px"></div><p class="mu" style="font-size:12px">Drafting/quantity aid only. Openings are represented symbolically and do not modify wall geometry. Not a structural, permit or construction-ready drawing.</p>
+</div></section></main>
 <footer><p><b>Disclaimer.</b> BuildQuote India is a free estimation aid provided “as is”. All quantities, rates, cost splits and thumb-rule formulas are indicative approximations, not live market prices, engineering designs or a certified bill of quantities. Measurements taken from drawings depend on image quality and the scale you set, and must be verified on site. Structural, load-bearing, reinforcement and mix-design decisions must be made by a licensed structural engineer or architect as per applicable IS codes and local regulations. GST, tax and contract terms are the user’s responsibility; confirm them with a CA or lawyer. The user is solely responsible for every quotation issued using this tool. BITOMANCY gives no warranty and is not liable for any loss, dispute or damage arising from its use. Drawings and quotes are processed and stored only in your browser and are not uploaded to any server. Clearing browser data deletes saved quotes, so keep backups. Auto-generated floor plans and Vastu checks are concept-level suggestions based on commonly quoted Vastu Shastra guidelines; practitioners differ, and any plan must be verified and sanctioned by a licensed architect or engineer before construction. Not affiliated with any government body.</p>
 <p><b>Ads &amp; affiliate disclosure.</b> BuildQuote India is free and is supported by advertisements and affiliate links. We may earn a commission when you click or buy through some links, at no extra cost to you. Advertisers and partners are not endorsed by us, and ad partners may use cookies to show relevant ads.</p>
 <p><b>BuildQuote India</b> is a <a href="https://bitomancy.in" target="_blank" rel="noopener">BITOMANCY</a> product · © 2026 BITOMANCY. All rights reserved.</p></footer>
@@ -674,31 +772,8 @@ document.getElementById('afp2').onclick=()=>choose(document.getElementById('afl'
 adp();grid();ords();applyPro();
 })();
 </script>
-<!-- BuildQuote Construction Studio: Advanced Plot Geometry module -->
-<section id="bq-advanced-studio" class="card" style="margin:18px 0;padding:18px;border:2px solid var(--ac);border-radius:16px">
-  <h2>🏗️ Advanced Construction Studio — Plot Geometry & Feasibility</h2>
-  <p class="muted">Draw an irregular plot by entering coordinate points (in feet). The tool calculates area, perimeter and preliminary buildable-area estimates.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
-    <label>Plot boundary coordinates (X,Y), one point per line
-      <textarea id="bq-coords" rows="6" style="width:100%;margin-top:6px" placeholder="0,0&#10;40,0&#10;40,30&#10;0,30">0,0
-40,0
-40,30
-0,30</textarea>
-    </label>
-    <div>
-      <label>Setback allowance / unusable area (%) <input id="bq-setback" type="number" min="0" max="90" value="20" style="width:100%"></label>
-      <label style="margin-top:10px;display:block">Floors <input id="bq-floors" type="number" min="1" max="50" value="1" style="width:100%"></label>
-      <label style="margin-top:10px;display:block">Indicative cost per sq ft (₹) <input id="bq-rate" type="number" min="0" value="1800" style="width:100%"></label>
-      <button id="bq-calc" class="pri" style="margin-top:12px">Calculate plot & feasibility</button>
-    </div>
-  </div>
-  <div id="bq-result" style="margin-top:14px"></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-    <button id="bq-export">Export results as CSV</button>
-    <button id="bq-save">Download project JSON</button>
-  </div>
-  <small class="muted">Preliminary estimates only. Setbacks, FAR/FSI, structural feasibility and local approvals must be verified against the applicable authority and by qualified professionals.</small>
-</section>
+
+
 <script>
 (function(){
   const el=id=>document.getElementById(id);
@@ -727,27 +802,7 @@ adp();grid();ords();applyPro();
 })();
 </script>
 
-<section id="bq-floor-editor" class="card" style="margin:18px 0;padding:18px;border:2px solid var(--ac);border-radius:16px">
-<h2>🧱 BuildQuote Editable Floor Plan Studio</h2>
-<p class="mu">Create a room layout, edit room dimensions and drag room blocks in the canvas. This is a schematic layout editor, not a CAD/sanctioned drawing.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
-<label>Floor name<input id="bq-fpe-floor" value="Ground Floor"></label>
-<label>Plan width (ft)<input id="bq-fpe-w" type="number" min="10" value="40"></label>
-<label>Plan depth (ft)<input id="bq-fpe-d" type="number" min="10" value="30"></label>
-<label>Room name<input id="bq-fpe-name" value="Bedroom"></label>
-<label>Room width (ft)<input id="bq-fpe-rw" type="number" min="2" value="12"></label>
-<label>Room depth (ft)<input id="bq-fpe-rd" type="number" min="2" value="10"></label>
-</div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
-<button id="bq-fpe-add" class="pri">Add room</button><button id="bq-fpe-layout">Auto arrange</button><button id="bq-fpe-reset">Reset layout</button><button id="bq-fpe-export">Export SVG</button><button id="bq-fpe-json">Save JSON</button>
-</div>
-<div style="overflow:auto;border:1px solid var(--ln);border-radius:12px;background:var(--sf)">
-<svg id="bq-fpe-svg" viewBox="0 0 1000 700" style="min-width:720px;width:100%;height:auto;touch-action:none"></svg>
-</div>
-<div id="bq-fpe-list" style="margin-top:12px"></div>
-<div id="bq-fpe-summary" style="margin-top:10px"></div>
-<p class="mu" style="font-size:12px;margin:8px 0 0">Room blocks are editable and movable. Overlap, circulation, walls, structural grid, ventilation, code compliance and precise scale must be checked separately. Use qualified professionals for final drawings.</p>
-</section>
+
 <script>
 (()=>{
 const $=id=>document.getElementById(id), svg=$('bq-fpe-svg');
@@ -783,17 +838,7 @@ $('bq-fpe-json').onclick=()=>{let data={floor:$('bq-fpe-floor').value,plot_width
 $('bq-fpe-w').onchange=$('bq-fpe-d').onchange=draw;$('bq-fpe-floor').onchange=draw;draw();
 })();
 </script>
-<section id="bq-arch-engine" class="card" style="margin:18px 0;padding:18px;border:2px solid var(--ac);border-radius:16px">
-<h2>🏛️ BuildQuote Architectural Drafting Engine</h2>
-<p class="mu">Draft wall segments, place door/window openings along walls, add a staircase footprint, and view indicative dimensions and quantities.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px">
-<label>Canvas width (ft)<input id="bqae-width" type="number" value="40" min="10"></label><label>Canvas depth (ft)<input id="bqae-depth" type="number" value="30" min="10"></label><label>Wall height (ft)<input id="bqae-height" type="number" value="10" min="6"></label>
-<label>Wall start X<input id="bqae-x1" type="number" value="0"></label><label>Wall start Y<input id="bqae-y1" type="number" value="0"></label><label>Wall end X<input id="bqae-x2" type="number" value="20"></label><label>Wall end Y<input id="bqae-y2" type="number" value="0"></label><label>Wall thickness (in)<input id="bqae-thick" type="number" value="6" min="1"></label>
-</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button id="bqae-walladd" class="pri">Add wall</button><button id="bqae-wallclear">Clear walls</button></div>
-<div style="border-top:1px solid var(--ln);padding-top:10px"><h3>Opening / Door / Window</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px"><label>Wall<select id="bqae-wallselect"></select></label><label>Type<select id="bqae-type"><option value="Door">Door</option><option value="Window">Window</option><option value="Opening">Opening</option></select></label><label>Offset from wall start (ft)<input id="bqae-offset" type="number" value="2" min="0"></label><label>Width (ft)<input id="bqae-ow" type="number" value="3" min="0.5"></label></div><button id="bqae-openadd" style="margin-top:8px">Add opening</button></div>
-<div style="border-top:1px solid var(--ln);padding-top:10px"><h3>Staircase footprint</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px"><label>X (ft)<input id="bqae-sx" type="number" value="2"></label><label>Y (ft)<input id="bqae-sy" type="number" value="2"></label><label>Width (ft)<input id="bqae-sw" type="number" value="3.5"></label><label>Depth (ft)<input id="bqae-sd" type="number" value="10"></label><label>Type<select id="bqae-stype"><option>Straight</option><option>L-shaped</option><option>U-shaped</option><option>Spiral</option></select></label></div><button id="bqae-stairadd" style="margin-top:8px">Add staircase</button><button id="bqae-stairclear" style="margin-top:8px">Clear staircase</button></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button id="bqae-export">Export drawing SVG</button><button id="bqae-json">Save drafting JSON</button><button id="bqae-csv">Export preliminary quantities CSV</button></div><div style="overflow:auto;border:1px solid var(--ln);border-radius:12px"><svg id="bqae-svg" viewBox="0 0 1000 700" style="width:100%;min-width:650px;height:auto"></svg></div><div id="bqae-summary" style="margin-top:12px"></div><div id="bqae-items" style="margin-top:10px"></div><p class="mu" style="font-size:12px">Drafting/quantity aid only. Openings are represented symbolically and do not modify wall geometry. Not a structural, permit or construction-ready drawing.</p>
-</section>
+
 <script>
 (()=>{const $=id=>document.getElementById(id), svg=$('bqae-svg');let walls=[],openings=[],stair=null,next=1;const margin=45;
 function num(id,def=0){let v=+$ (id);return v;} // replaced below
@@ -813,4 +858,144 @@ function data(){return {app:'BuildQuote Architectural Drafting Engine',units:'fe
 $('bqae-export').onclick=()=>dl('BuildQuote-Drafting.svg',svg.outerHTML,'image/svg+xml');$('bqae-json').onclick=()=>dl('BuildQuote-Drafting.json',JSON.stringify(data(),null,2),'application/json');$('bqae-csv').onclick=()=>{let rows=[['Item','Quantity','Unit'],['Wall length gross',walls.reduce((a,w)=>a+w.len,0).toFixed(2),'ft'],['Opening widths',openings.reduce((a,o)=>a+o.width,0).toFixed(2),'ft'],['Wall length approximate net',Math.max(0,walls.reduce((a,w)=>a+w.len,0)-openings.reduce((a,o)=>a+o.width,0)).toFixed(2),'ft'],['Approx wall surface (gross openings ignored)',(walls.reduce((a,w)=>a+w.len,0)*val('bqae-height')).toFixed(2),'sq ft'],['Openings count',openings.length,'nos'],['Staircase footprint',stair?(stair.w*stair.d).toFixed(2):0,'sq ft']];dl('BuildQuote-Preliminary-Quantities.csv',rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv');};$('bqae-width').onchange=$('bqae-depth').onchange=$('bqae-height').onchange=draw;draw();})();
 </script>
 
+<script>
+/* navigation sync: group row highlights the group of the open page and shows only its pages */
+(()=>{const q=s=>[...document.querySelectorAll(s)],_s=show;
+function sync(t){const b=document.querySelector('#navw button[data-t="'+t+'"]');if(!b)return;const gr=b.closest('.ntg').dataset.g;q('#navw .ntg').forEach(x=>x.hidden=x.dataset.g!=gr);q('#navw .ng button').forEach(x=>x.classList.toggle('on',x.dataset.g==gr))}
+show=t=>{_s(t);sync(t)};
+q('#navw .ng button').forEach(b=>b.onclick=()=>show(b.dataset.f));sync('hm');})();
+
+/* GPS land survey */
+(()=>{
+const g=id=>document.getElementById(id),A=6378137,E2=.00669437999014,R=Math.PI/180,KEY='bq_gps_cur',SQFT=10.7639104;
+let pts=[],pos=null,wid=null,trace=false,avg=null,lock=null,last=null;
+try{pts=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(pts))}catch(e){}};
+const lbl=i=>{let s='';i++;while(i>0){s=String.fromCharCode(65+(i-1)%26)+s;i=Math.floor((i-1)/26)}return s};
+const f1=n=>fmt(Math.round(n*100)/100);
+function frame(list){const la=list.reduce((s,p)=>s+p.lat,0)/list.length,lo=list.reduce((s,p)=>s+p.lng,0)/list.length,sn=Math.sin(la*R),w=1-E2*sn*sn,N=A/Math.sqrt(w),M=A*(1-E2)/Math.pow(w,1.5),kx=N*Math.cos(la*R)*R,ky=M*R;return{la,lo,xy:p=>[(p.lng-lo)*kx,(p.lat-la)*ky]}}
+const dist=(a,b)=>{const F=frame([a,b]),p=F.xy(a),q=F.xy(b);return Math.hypot(p[0]-q[0],p[1]-q[1])};
+const cross=(a,b,c,d)=>{const o=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);return o(a,b,c)*o(a,b,d)<0&&o(c,d,a)*o(c,d,b)<0};
+function calc(){
+ if(pts.length<3)return null;
+ const F=frame(pts),q=pts.map(F.xy),n=q.length;let a2=0,per=0,v=0;const sd=[];
+ for(let i=0;i<n;i++){const a=q[i],b=q[(i+1)%n],p=q[(i+n-1)%n];a2+=a[0]*b[1]-b[0]*a[1];const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);per+=L;sd.push({L,br:(Math.atan2(dx,dy)/R+360)%360});const s=(pts[i].acc||5);v+=s*s/8*(Math.pow(b[0]-p[0],2)+Math.pow(b[1]-p[1],2))}
+ let self=false;for(let i=0;i<n&&!self;i++)for(let j=i+2;j<n;j++){if(i==0&&j==n-1)continue;if(cross(q[i],q[(i+1)%n],q[j],q[(j+1)%n])){self=true;break}}
+ let rect=null;for(let i=0;i<n;i++){const t=sd[i].br*R,c=Math.cos(t),s=Math.sin(t);let x0=1e18,x1=-1e18,y0=1e18,y1=-1e18;q.forEach(p=>{const u=p[0]*c-p[1]*s,w=p[0]*s+p[1]*c;x0=Math.min(x0,u);x1=Math.max(x1,u);y0=Math.min(y0,w);y1=Math.max(y1,w)});const W=x1-x0,H=y1-y0;if(!rect||W*H<rect.a)rect={a:W*H,w:W,h:H}}
+ return{F,q,area:Math.abs(a2)/2,per,sd,self,rect,err:Math.sqrt(v)}}
+const KATHA=()=>Math.max(1,+g('gpk').value||720);
+function units(m2){const sf=m2*SQFT,k=sf/KATHA();return[['Square feet',f1(sf)],['Square metres',f1(m2)],['Gaj (sq yd)',f1(sf/9)],['Decimal',f1(sf/435.6)],['Katha',f1(k)],['Dhur',f1(k*20)],['Bigha',f1(k/20)],['Acre',(m2/4046.8564).toFixed(4)],['Hectare',(m2/1e4).toFixed(4)]]}
+const brg=d=>d.toFixed(0)+'° '+['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(d/22.5)%16];
+
+function status(){
+ const el=g('gpst');
+ if(!wid){el.className='gpst';el.lastChild.textContent='GPS is off. Tap Start GPS.';return}
+ if(!pos){el.className='gpst';el.lastChild.textContent='Searching for GPS signal… go outdoors with a clear sky view.';return}
+ const a=pos.acc,c=a<=5?['g1','Excellent']:a<=10?['g1','Good']:a<=20?['g2','Fair']:['g3','Poor'];
+ el.className='gpst '+c[0];
+ el.lastChild.textContent=c[1]+' signal · ±'+a.toFixed(1)+' m · '+pos.lat.toFixed(6)+', '+pos.lng.toFixed(6)+(avg?' · averaging '+avg.s.length+'/'+avg.n:'')+(trace?' · tracing':'')}
+function onFix(p){
+ warn('');const c=p.coords;pos={lat:c.latitude,lng:c.longitude,acc:c.accuracy};
+ const ok=pos.acc<=(+g('gpl').value||15);
+ if(avg&&ok){avg.s.push(pos);if(avg.s.length>=avg.n)endAvg()}
+ else if(trace&&ok){const l=pts[pts.length-1];if(!l||dist(l,pos)>=(+g('gps').value||3)){pts.push({lat:pos.lat,lng:pos.lng,acc:pos.acc});save()}}
+ status();render()}
+function onErr(e){e.code==1&&wid!=null&&stop();const m={1:'Location permission was denied. Allow location for this site in your browser settings and try again.',2:'Location is unavailable. Turn on GPS / location services on your device.',3:'GPS timed out. Move to open sky and try again.'};warn(m[e.code]||'GPS error.')}
+function warn(t){const w=g('gpw');w.hidden=!t;w.textContent=t||''}
+async function keep(){try{if('wakeLock' in navigator&&document.visibilityState=='visible')lock=await navigator.wakeLock.request('screen')}catch(e){}}
+function start(){
+ warn('');
+ if(!navigator.geolocation)return warn('This browser has no GPS support. You can still type or paste coordinates below.');
+ if(!window.isSecureContext)warn('GPS works only on secure pages (https). Open the app from its https link.');
+ wid=navigator.geolocation.watchPosition(onFix,onErr,{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+ g('gp1').textContent='■ Stop GPS';g('gpm').disabled=g('gpa').disabled=false;keep();status()}
+function stop(){
+ if(wid!=null)navigator.geolocation.clearWatch(wid);wid=null;pos=null;avg=null;trace=false;
+ try{lock&&lock.release()}catch(e){}lock=null;
+ g('gp1').textContent='▶ Start GPS';g('gpm').disabled=g('gpa').disabled=true;g('gpa').textContent='〰 Auto-trace: off';g('gpm').textContent='📍 Mark corner';status();render()}
+function endAvg(){
+ const s=avg.s;avg=null;g('gpm').textContent='📍 Mark corner';if(!s.length)return;
+ let W=0,la=0,lo=0;s.forEach(x=>{const w=1/Math.max(1,x.acc*x.acc);W+=w;la+=w*x.lat;lo+=w*x.lng});
+ pts.push({lat:la/W,lng:lo/W,acc:s.reduce((t,x)=>t+x.acc,0)/s.length});save();toast('Corner '+lbl(pts.length-1)+' marked ✓');status();render()}
+g('gp1').onclick=()=>wid==null?start():stop();
+g('gpm').onclick=()=>{if(avg){endAvg();return}if(!pos)return toast('Waiting for a GPS fix');avg={n:+g('gpn').value||10,s:[]};g('gpm').textContent='Averaging… tap to finish';trace=false;g('gpa').textContent='〰 Auto-trace: off';onFix({coords:{latitude:pos.lat,longitude:pos.lng,accuracy:pos.acc}})};
+g('gpa').onclick=()=>{trace=!trace;avg=null;g('gpa').textContent='〰 Auto-trace: '+(trace?'on':'off');status()};
+g('gpu').onclick=()=>{avg=null;pts.pop();save();render()};
+g('gpc').onclick=()=>{if(pts.length&&!confirm('Clear all marked corners?'))return;avg=null;pts=[];save();render()};
+document.addEventListener('visibilitychange',()=>{if(wid!=null&&document.visibilityState=='visible')keep()});
+
+/* load typed / pasted points (lat,lng lines, GeoJSON or KML) */
+function parse(t){
+ t=t.trim();let c=[];
+ try{
+  if(t[0]=='{'){const j=JSON.parse(t),G=j.type=='FeatureCollection'?j.features[0].geometry:j.type=='Feature'?j.geometry:j;c=(G.type=='Polygon'?G.coordinates[0]:G.coordinates).map(p=>[p[1],p[0]])}
+  else if(/<coordinates>/i.test(t)){c=t.match(/<coordinates>([\s\S]*?)<\/coordinates>/i)[1].trim().split(/\s+/).map(s=>{const a=s.split(',').map(Number);return[a[1],a[0]]})}
+  else c=t.split(/\n+/).map(l=>l.split(/[,;\s]+/).filter(Boolean).map(Number)).filter(a=>a.length>=2);
+ }catch(e){return null}
+ c=c.filter(a=>a.every(Number.isFinite));if(c.length&&Math.abs(c[0][0])>90)c=c.map(a=>[a[1],a[0]]);
+ if(c.length>2&&c[0][0]==c[c.length-1][0]&&c[0][1]==c[c.length-1][1])c.pop();
+ return c.every(a=>Math.abs(a[0])<=90&&Math.abs(a[1])<=180)?c.map(a=>({lat:a[0],lng:a[1],acc:0})):null}
+g('gpd').onclick=()=>{const p=parse(g('gpt').value);if(!p||p.length<3)return toast('Enter at least 3 valid corners (latitude, longitude)');pts=p;save();render();toast(p.length+' corners loaded ✓')};
+
+/* drawing */
+function draw(){
+ const cv=g('gpv'),d=Math.min(devicePixelRatio||1,3),w=cv.clientWidth||600,h=340;if(!w)return;
+ cv.width=w*d;cv.height=h*d;const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);
+ const S=getComputedStyle(document.documentElement),col=n=>S.getPropertyValue(n).trim()||'#888',ac=col('--ac'),ink=col('--ink'),mu=col('--mu'),ln=col('--ln');
+ x.fillStyle=col('--sf');x.fillRect(0,0,w,h);
+ const all=pts.concat(pos?[pos]:[]);
+ if(!all.length){x.fillStyle=mu;x.font='14px system-ui';x.textAlign='center';x.fillText('Marked corners will appear here',w/2,h/2);return}
+ const F=frame(all),Q=all.map(F.xy);let x0=1e18,x1=-1e18,y0=1e18,y1=-1e18;Q.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});
+ const bw=Math.max(x1-x0,8),bh=Math.max(y1-y0,8),sc=Math.min((w-90)/bw,(h-90)/bh),cx=(x0+x1)/2,cy=(y0+y1)/2,T=p=>[w/2+(p[0]-cx)*sc,h/2-(p[1]-cy)*sc];
+ const st=[1,2,5,10,20,50,100,200,500,1000].find(s=>s*sc>=40)||1000;x.strokeStyle=ln;x.lineWidth=1;x.fillStyle=mu;x.font='10px system-ui';x.textAlign='left';
+ for(let gx=Math.ceil((cx-w/2/sc)/st)*st;gx<cx+w/2/sc;gx+=st){const X=T([gx,0])[0];x.beginPath();x.moveTo(X,0);x.lineTo(X,h);x.stroke()}
+ for(let gy=Math.ceil((cy-h/2/sc)/st)*st;gy<cy+h/2/sc;gy+=st){const Y=T([0,gy])[1];x.beginPath();x.moveTo(0,Y);x.lineTo(w,Y);x.stroke()}
+ const n=pts.length,P=Q.slice(0,n).map(T);
+ if(n>1){x.beginPath();P.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));if(n>2){x.closePath();x.globalAlpha=.16;x.fillStyle=ac;x.fill();x.globalAlpha=1}x.strokeStyle=ac;x.lineWidth=2.5;x.stroke()}
+ x.textAlign='center';x.font='600 11px system-ui';
+ P.forEach((p,i)=>{x.fillStyle=i?ink:ac;x.beginPath();x.arc(p[0],p[1],i?4:6,0,7);x.fill();if(n<=26){x.fillStyle=ink;x.fillText(lbl(i),p[0]+10,p[1]-8)}
+  if(n<=12&&n>1){const b=P[(i+1)%n];if(i<n-1||n>2){x.fillStyle=mu;x.fillText(dist(pts[i],pts[(i+1)%n]).toFixed(1)+' m',(p[0]+b[0])/2,(p[1]+b[1])/2-5)}}});
+ if(pos){const p=T(Q[Q.length-1]);x.globalAlpha=.18;x.fillStyle='#2563eb';x.beginPath();x.arc(p[0],p[1],Math.max(6,pos.acc*sc),0,7);x.fill();x.globalAlpha=1;x.fillStyle='#2563eb';x.beginPath();x.arc(p[0],p[1],5,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke()}
+ x.strokeStyle=ink;x.fillStyle=ink;x.lineWidth=2;x.beginPath();x.moveTo(w-24,50);x.lineTo(w-24,18);x.stroke();x.beginPath();x.moveTo(w-24,12);x.lineTo(w-30,24);x.lineTo(w-18,24);x.fill();x.font='700 11px system-ui';x.fillText('N',w-24,64);
+ x.lineWidth=3;x.beginPath();x.moveTo(14,h-16);x.lineTo(14+st*sc,h-16);x.stroke();x.textAlign='left';x.fillStyle=mu;x.font='11px system-ui';x.fillText(st+' m',14,h-22)}
+
+function render(){
+ const r=calc(),el=g('gpr');last=r;
+ g('ge6').href=pts.length?'https://www.google.com/maps?q='+pts[0].lat+','+pts[0].lng:'#';
+ if(!pts.length){el.innerHTML='<h3>Results</h3><p class="mu" style="margin:0">No corners yet. Start GPS and mark at least 3 corners, or paste coordinates below.</p>';land();draw();return}
+ const rows=pts.map((p,i)=>'<tr><td><b>'+lbl(i)+'</b></td><td>'+p.lat.toFixed(6)+'</td><td>'+p.lng.toFixed(6)+'</td><td>'+(p.acc?'±'+p.acc.toFixed(1)+' m':'typed')+'</td><td><button data-d="'+i+'" style="min-height:0;padding:3px 8px">✕</button></td></tr>').join('');
+ let out='<h3>Results</h3>';
+ if(!r)out+='<p class="mu">'+pts.length+' corner(s) marked. Mark at least 3 to calculate area.</p>';
+ else{
+  const best=r.err/Math.max(r.area,1)*100;
+  out+=(r.self?'<div class="gpw">The boundary crosses itself. Check the corner order (walk around the plot in one direction) before trusting the area.</div>':'')
+   +'<div class="gpk"><div><small>Area</small><b>'+f1(r.area*SQFT)+' sq ft</b></div><div><small>Decimal</small><b>'+f1(r.area*SQFT/435.6)+'</b></div><div><small>Katha</small><b>'+f1(r.area*SQFT/KATHA())+'</b></div><div><small>Perimeter</small><b>'+f1(r.per*3.28084)+' ft</b></div><div><small>Plot rectangle fit</small><b>'+f1(r.rect.h*3.28084)+' × '+f1(r.rect.w*3.28084)+' ft</b></div><div><small>GPS uncertainty (1σ)</small><b>±'+f1(r.err*SQFT)+' sq ft ('+best.toFixed(1)+'%)</b></div></div>'
+   +(best>8?'<p class="mu" style="font-size:12px;margin:0 0 8px">Uncertainty is high. Mark corners with a better signal, raise the number of averaged fixes, or measure the sides with a tape for small plots.</p>':'')
+   +'<div class="tw"><table><thead><tr><th>All units</th><th class="r">Value</th></tr></thead><tbody>'+units(r.area).map(u=>'<tr><td>'+u[0]+'</td><td class="r">'+u[1]+'</td></tr>').join('')+'</tbody></table></div>'
+   +(pts.length<=40?'<div class="tw" style="margin-top:10px"><table><thead><tr><th>Side</th><th class="r">Length (ft)</th><th class="r">Length (m)</th><th>Bearing</th></tr></thead><tbody>'+r.sd.map((s,i)=>'<tr><td>'+lbl(i)+'–'+lbl((i+1)%pts.length)+'</td><td class="r">'+f1(s.L*3.28084)+'</td><td class="r">'+f1(s.L)+'</td><td>'+brg(s.br)+'</td></tr>').join('')+'</tbody></table></div>':'<p class="mu">'+pts.length+' traced points. Side table is hidden above 40 points.</p>');
+ }
+ out+='<div class="tw" style="margin-top:10px"><table><thead><tr><th>Corner</th><th>Latitude</th><th>Longitude</th><th>Accuracy</th><th></th></tr></thead><tbody>'+(pts.length<=60?rows:'<tr><td colspan="5">'+pts.length+' points stored.</td></tr>')+'</tbody></table></div>';
+ el.innerHTML=out;land();draw()}
+g('gpr').onclick=e=>{const b=e.target.closest('[data-d]');if(b){pts.splice(+b.dataset.d,1);save();render()}};
+function land(){const r=last,v=+g('gprt').value,o=g('gpvl');if(!r||!(v>0)){o.textContent='–';return}const sf=r.area*SQFT,u=g('gpru').value,q={decimal:sf/435.6,katha:sf/KATHA(),sqft:sf,gaj:sf/9,acre:r.area/4046.8564}[u];o.textContent='₹ '+fmt(Math.round(q*v))+' for '+f1(q)+' '+g('gpru').selectedOptions[0].text}
+['gprt','gpru'].forEach(i=>g(i).oninput=land);g('gpk').oninput=render;
+
+/* hand-offs */
+const ft=3.28084;
+g('gx1').onclick=()=>{if(!last)return toast('Mark at least 3 corners first');let m0=1e18,n0=1e18;last.q.forEach(p=>{m0=Math.min(m0,p[0]);n0=Math.min(n0,p[1])});g('bq-coords').value=last.q.map(p=>((p[0]-m0)*ft).toFixed(2)+','+((p[1]-n0)*ft).toFixed(2)).join('\n');g('bq-calc').click();show('plt')};
+g('gx2').onclick=()=>{if(!last)return toast('Mark at least 3 corners first');const a=Math.max(last.rect.w,last.rect.h)*ft,b=Math.min(last.rect.w,last.rect.h)*ft;g('pu').value='1';g('pl').value=a.toFixed(1);g('pw').value=b.toFixed(1);show('ap');toast('Plot set to '+a.toFixed(1)+' × '+b.toFixed(1)+' ft ('+Math.round(last.area*SQFT/(a*b)*100)+'% of the surveyed area)')};
+g('gx3').onclick=()=>{if(!last)return toast('Mark at least 3 corners first');addW(15,Math.round(last.per*ft))};
+const dl=(n,t,m)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+const ring=()=>pts.concat([pts[0]]);
+g('ge1').onclick=()=>{if(pts.length<3)return toast('Mark at least 3 corners first');dl('plot-survey.geojson',JSON.stringify({type:'Feature',properties:{app:'BuildQuote India',area_sqft:last?+(last.area*SQFT).toFixed(2):null,perimeter_ft:last?+(last.per*ft).toFixed(2):null},geometry:{type:'Polygon',coordinates:[ring().map(p=>[p.lng,p.lat])]}},null,2),'application/geo+json')};
+g('ge2').onclick=()=>{if(pts.length<3)return toast('Mark at least 3 corners first');dl('plot-survey.kml','<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Placemark><name>BuildQuote plot survey</name><Polygon><outerBoundaryIs><LinearRing><coordinates>'+ring().map(p=>p.lng+','+p.lat+',0').join(' ')+'</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark></kml>','application/vnd.google-earth.kml+xml')};
+g('ge3').onclick=()=>{if(!pts.length)return toast('No corners yet');dl('plot-survey.csv','corner,latitude,longitude,accuracy_m\n'+pts.map((p,i)=>[lbl(i),p.lat,p.lng,p.acc?p.acc.toFixed(1):''].join(',')).join('\n'),'text/csv')};
+g('ge4').onclick=()=>{if(!pts.length)return toast('No corners yet');g('gpv').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='plot-sketch.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)})};
+g('ge5').onclick=()=>{if(!last)return toast('Mark at least 3 corners first');const s='Plot survey (BuildQuote India)\nArea: '+f1(last.area*SQFT)+' sq ft = '+f1(last.area*SQFT/435.6)+' decimal = '+f1(last.area*SQFT/KATHA())+' katha ('+f1(last.area)+' sq m)\nPerimeter: '+f1(last.per*ft)+' ft\nCorners: '+pts.length+'\nStart point: https://www.google.com/maps?q='+pts[0].lat.toFixed(6)+','+pts[0].lng.toFixed(6)+'\nGPS survey, indicative only. Verify with a licensed surveyor.';navigator.clipboard?navigator.clipboard.writeText(s).then(()=>toast('Summary copied ✓'),()=>toast('Could not copy')):toast('Copy is not available here')};
+addEventListener('resize',draw);matchMedia('(prefers-color-scheme:dark)').addEventListener&&matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);
+const _s3=show;show=t=>{_s3(t);if(t=='gp')requestAnimationFrame(render)};
+render();status();
+})();
+
+</script>
 </body></html>
